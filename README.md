@@ -12,6 +12,11 @@ Plain HTML/CSS/JS. No frameworks, no build step.
    - Build command: *(leave empty)*
    - Build output directory: `/`
 4. Deploy, then **Custom domains** → add `bootwax.ca` and `www.bootwax.ca`.
+5. Send www to the apex: Cloudflare dashboard → the bootwax.ca zone → **Rules →
+   Redirect Rules** → create a rule, hostname equals `www.bootwax.ca`, dynamic
+   redirect to `concat("https://bootwax.ca", http.request.uri.path)`, status 301.
+   Do this in the dashboard rather than with a `_redirects` file; a domain-level
+   rule in `_redirects` can fail validation before the domain is attached.
 
 Every push to `main` redeploys automatically.
 
