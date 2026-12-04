@@ -1,0 +1,2 @@
+# Send www to the apex domain so link equity lands on one hostname
+https://www.bootwax.ca/*    https://bootwax.ca/:splat    301

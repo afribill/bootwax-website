@@ -1,0 +1,16 @@
+{
+  "name": "OAKMERE Boot Wax & Leather Conditioner",
+  "short_name": "OAKMERE",
+  "description": "All-natural beeswax boot wax that waterproofs and conditions leather. Made in Canada.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#FBF6EC",
+  "theme_color": "#5C1A1B",
+  "lang": "en-CA",
+  "icons": [
+    { "src": "/images/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/images/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

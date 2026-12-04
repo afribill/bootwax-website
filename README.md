@@ -1,0 +1,137 @@
+# bootwax.ca
+
+One-page static landing site for **OAKMERE Boot Wax & Leather Conditioner**.
+Plain HTML/CSS/JS. No frameworks, no build step.
+
+## Deploy (Cloudflare Pages)
+
+1. Push this folder to a GitHub repo.
+2. Cloudflare dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
+3. Pick the repo. Settings:
+   - Framework preset: **None**
+   - Build command: *(leave empty)*
+   - Build output directory: `/`
+4. Deploy, then **Custom domains** → add `bootwax.ca` and `www.bootwax.ca`.
+
+Every push to `main` redeploys automatically.
+
+## Flipping from "coming soon" to "buy now"
+
+Edit **`config.js` only**:
+
+```js
+launchStatus: "live",                                  // was "coming-soon"
+amazonUrl:    "https://www.amazon.ca/dp/YOUR-ASIN",
+price:        "29.99",                                 // the wax on its own
+```
+
+The kit has its own switch, so you can launch the wax first and the kit later:
+
+```js
+kitStatus:    "live",
+kitAmazonUrl: "https://www.amazon.ca/dp/YOUR-KIT-ASIN",
+kitPrice:     "34.99",
+```
+
+Each switch changes its buttons to **Buy on Amazon.ca**, points them at Amazon,
+shows that product's price, and flips its Product schema from `PreOrder` to
+`InStock`. Prices stay hidden until the matching status is `"live"`.
+
+## MailerLite
+
+**This is the one thing you must do before launch.** Until it is done the sign-up
+form on the home page looks finished but captures nothing.
+
+In `index.html`, find the two marker comments:
+
+```html
+<!-- MAILERLITE EMBED START -->
+<!-- MAILERLITE EMBED END -->
+```
+
+Replace the `<div id="mailerlite-embed">…</div>` between them with your MailerLite
+embedded form code (MailerLite → Forms → Embedded form → Copy code). Nothing else
+on any page needs editing.
+
+## Images
+
+Swap any file in `/images/` keeping the same filename. Current files:
+
+| File | Used for | Suggested size |
+|---|---|---|
+| `hero-boots.jpg` | Hero, desktop | 1600 × 900 |
+| `hero-boots-mobile.jpg` | Hero, phones | 800 × 900 |
+| `product-combo.jpg` | Main product shot, "What it's for" + Product schema | 1000 × 1000 |
+| `kit.jpg` | Boot Care Kit section | 900 × 900 |
+| `how-to.jpg` | "How to use" | 900 × 900 |
+| `tin-label.jpg` | logo in schema, touch icon | 700 × 700 |
+| `og-image.jpg` | Facebook/X share card | 1200 × 630 |
+
+Keep JPEGs under ~300 KB. Hero images load eagerly; everything else is lazy-loaded.
+
+## Mobile behaviour
+
+- Below 860 px the header nav and its button hide and a **sticky call-to-action bar**
+  appears at the bottom of the screen. It hides itself while the hero and the sign-up
+  form are on screen, so it never sits on top of the thing it points at.
+  It lives in `index.html` as `<div class="mobile-cta" id="mobileCta">`.
+- The guide is **six accordion sections** (`<div class="faq guide-accordion">`). All the
+  text is in the HTML, so Google indexes every word; it just is not all on screen at once.
+  To show a section open by default, add `open` to its `<details>` tag.
+
+## The blog
+
+Ten guides live under `/blog/`. They are generated, not hand-written HTML:
+
+```
+gen/articles.py   the article content (one Python dict per article)
+gen/build.py      page template, schema, header/footer
+gen/render.py     writes /blog/ and regenerates sitemap.xml
+```
+
+To add articles: append to `gen/articles.py`, then
+
+```bash
+cd bootwax && python3 gen/render.py
+```
+
+`CONTENT-PLAN.md` lists the keyword clusters already covered and the next sets
+to write. `KEYWORD-MAP.md` maps every researched search phrase to the page that
+targets it; regenerate it, and check for gaps, with:
+
+```bash
+cd bootwax && python3 gen/audit.py
+```
+
+Add new phrases to `TARGETS` in `gen/audit.py` as Search Console surfaces them.
+Anything reported NOT COVERED needs a new article or a paragraph in an existing one. The `gen/` folder ships with the repo for reference; Cloudflare Pages
+ignores it because there is no build step. You can delete it if you would rather
+edit the HTML by hand from here.
+
+## Files
+
+```
+index.html     the whole page (all 10 sections + JSON-LD schema)
+styles.css     design system — colours are CSS variables at the top
+main.js        reads config.js, sets button labels/links, smooth scroll
+config.js      ← the only file you edit to launch
+404.html       not-found page
+robots.txt     allows everything, points to the sitemap
+sitemap.xml    update <lastmod> when you make real content changes
+llms.txt       product facts + guide index for AI assistants
+blog/          10 leather care guides, each with Article + FAQ + Breadcrumb schema
+gen/           the generator that writes blog/ (not served, no build step)
+CONTENT-PLAN.md keyword clusters covered and what to write next
+_headers       Cloudflare Pages cache + security headers
+favicon.svg    oak-tree mark on oxblood
+images/        swap these for your own photos
+```
+
+## After launch, do these
+
+- Submit `https://bootwax.ca/sitemap.xml` in Google Search Console.
+- Re-run the Rich Results Test on the live URL (Product, FAQ, Article).
+- Update `<lastmod>` in `sitemap.xml` and `dateModified` in the Article schema
+  whenever the guide changes.
+
+© Denejo Inc., Kingston, Ontario
