@@ -144,6 +144,106 @@
     }
   }
 
+
+  /* ---- Customer reviews -------------------------------------
+     Renders the review section and adds Review + AggregateRating
+     to the Product schema, but only when cfg.reviews holds real
+     entries. Empty list: nothing renders, no rating markup. ---- */
+  var reviews = Array.isArray(cfg.reviews) ? cfg.reviews.filter(function (r) {
+    return r && r.rating > 0 && r.author && r.body;
+  }) : [];
+
+  function starRow(n) {
+    var full = Math.round(n), out = "";
+    for (var i = 1; i <= 5; i++) out += (i <= full ? "\u2605" : "\u2606");
+    return out;
+  }
+
+  if (reviews.length) {
+    var total = reviews.reduce(function (a, r) { return a + Number(r.rating); }, 0);
+    var avg = Math.round((total / reviews.length) * 10) / 10;
+
+    var sec = document.getElementById("reviews");
+    if (sec) {
+      sec.hidden = false;
+      var starsEl = sec.querySelector(".stars");
+      var textEl = sec.querySelector(".rating-text");
+      var listEl = sec.querySelector(".review-list");
+      if (starsEl) starsEl.textContent = starRow(avg);
+      if (textEl) {
+        textEl.textContent = avg + " out of 5 \u00b7 " + reviews.length +
+          (reviews.length === 1 ? " review" : " reviews");
+      }
+      if (listEl) {
+        listEl.innerHTML = "";
+        reviews.forEach(function (r) {
+          var li = document.createElement("li");
+          li.className = "review";
+          var head = document.createElement("div");
+          head.className = "review-head";
+          var st = document.createElement("span");
+          st.className = "review-stars";
+          st.textContent = starRow(r.rating);
+          st.setAttribute("aria-label", r.rating + " out of 5 stars");
+          var au = document.createElement("span");
+          au.className = "review-author";
+          au.textContent = r.author;
+          head.appendChild(st); head.appendChild(au);
+          if (r.date) {
+            var dt = document.createElement("span");
+            dt.className = "review-date";
+            dt.textContent = r.date;
+            head.appendChild(dt);
+          }
+          li.appendChild(head);
+          if (r.title) {
+            var h3 = document.createElement("h3");
+            h3.className = "review-title";
+            h3.textContent = r.title;
+            li.appendChild(h3);
+          }
+          var bp = document.createElement("p");
+          bp.className = "review-body";
+          bp.textContent = r.body;
+          li.appendChild(bp);
+          listEl.appendChild(li);
+        });
+      }
+    }
+
+    try {
+      var rBlock = document.querySelector('script[type="application/ld+json"]');
+      var rData = JSON.parse(rBlock.textContent);
+      (rData["@graph"] || []).forEach(function (node) {
+        if (node["@type"] !== "Product") return;
+        if (node["@id"] && node["@id"].indexOf("#kit") !== -1) return; /* wax only */
+        node.aggregateRating = {
+          "@type": "AggregateRating",
+          "ratingValue": avg,
+          "reviewCount": reviews.length,
+          "bestRating": 5,
+          "worstRating": 1
+        };
+        node.review = reviews.map(function (r) {
+          return {
+            "@type": "Review",
+            "name": r.title || "Customer review",
+            "reviewBody": r.body,
+            "datePublished": r.date || undefined,
+            "author": { "@type": "Person", "name": r.author },
+            "reviewRating": {
+              "@type": "Rating",
+              "ratingValue": r.rating,
+              "bestRating": 5,
+              "worstRating": 1
+            }
+          };
+        });
+      });
+      rBlock.textContent = JSON.stringify(rData);
+    } catch (e) { /* schema stays as authored */ }
+  }
+
   /* ---- Footer year ---- */
   var y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();

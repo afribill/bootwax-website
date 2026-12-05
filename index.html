@@ -95,13 +95,53 @@
         "@type": "Offer",
         "url": "https://bootwax.ca/",
         "availability": "https://schema.org/PreOrder",
+        "itemCondition": "https://schema.org/NewCondition",
+        "price": "29.99",
         "priceCurrency": "CAD",
+        "priceValidUntil": "2027-12-31",
         "priceSpecification": {
           "@type": "PriceSpecification",
-          "priceCurrency": "CAD"
+          "price": "29.99",
+          "priceCurrency": "CAD",
+          "valueAddedTaxIncluded": false
         },
         "seller": { "@id": "https://bootwax.ca/#organization" },
-        "areaServed": "CA"
+        "areaServed": "CA",
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "CA",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": 30,
+          "returnMethod": "https://schema.org/ReturnByMail",
+          "returnFees": "https://schema.org/FreeReturn"
+        },
+        "shippingDetails": {
+          "@type": "OfferShippingDetails",
+          "shippingRate": {
+            "@type": "MonetaryAmount",
+            "value": "0.00",
+            "currency": "CAD"
+          },
+          "shippingDestination": {
+            "@type": "DefinedRegion",
+            "addressCountry": "CA"
+          },
+          "deliveryTime": {
+            "@type": "ShippingDeliveryTime",
+            "handlingTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 1,
+              "maxValue": 2,
+              "unitCode": "DAY"
+            },
+            "transitTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 2,
+              "maxValue": 5,
+              "unitCode": "DAY"
+            }
+          }
+        }
       }
     },
     {
@@ -120,13 +160,53 @@
         "@type": "Offer",
         "url": "https://bootwax.ca/",
         "availability": "https://schema.org/PreOrder",
+        "itemCondition": "https://schema.org/NewCondition",
+        "price": "34.99",
         "priceCurrency": "CAD",
+        "priceValidUntil": "2027-12-31",
         "priceSpecification": {
           "@type": "PriceSpecification",
-          "priceCurrency": "CAD"
+          "price": "34.99",
+          "priceCurrency": "CAD",
+          "valueAddedTaxIncluded": false
         },
         "seller": { "@id": "https://bootwax.ca/#organization" },
-        "areaServed": "CA"
+        "areaServed": "CA",
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "CA",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": 30,
+          "returnMethod": "https://schema.org/ReturnByMail",
+          "returnFees": "https://schema.org/FreeReturn"
+        },
+        "shippingDetails": {
+          "@type": "OfferShippingDetails",
+          "shippingRate": {
+            "@type": "MonetaryAmount",
+            "value": "0.00",
+            "currency": "CAD"
+          },
+          "shippingDestination": {
+            "@type": "DefinedRegion",
+            "addressCountry": "CA"
+          },
+          "deliveryTime": {
+            "@type": "ShippingDeliveryTime",
+            "handlingTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 1,
+              "maxValue": 2,
+              "unitCode": "DAY"
+            },
+            "transitTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 2,
+              "maxValue": 5,
+              "unitCode": "DAY"
+            }
+          }
+        }
       }
     },
     {
@@ -406,7 +486,19 @@
     </div>
   </section>
 
-  <!-- ============ 8. EMAIL SIGN-UP ============ -->
+  <!-- ============ 8. REVIEWS ============ -->
+  <section id="reviews" class="section reviews-section" aria-labelledby="reviews-title" hidden>
+    <div class="wrap wrap-narrow">
+      <h2 id="reviews-title" class="section-title">What customers say</h2>
+      <p class="rating-summary">
+        <span class="stars" aria-hidden="true"></span>
+        <span class="rating-text"></span>
+      </p>
+      <ul class="review-list"></ul>
+    </div>
+  </section>
+
+  <!-- ============ 9. EMAIL SIGN-UP ============ -->
   <section id="signup" class="section signup" aria-labelledby="signup-title">
     <div class="wrap wrap-narrow signup-inner">
       <h2 id="signup-title" class="section-title">Be first to know when it launches, and get 10% off.</h2>
@@ -428,7 +520,7 @@
 
 </main>
 
-<!-- ============ 9. FOOTER ============ -->
+<!-- ============ 10. FOOTER ============ -->
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <div class="footer-brand">

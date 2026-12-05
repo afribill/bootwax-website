@@ -58,6 +58,41 @@ Replace the `<div id="mailerlite-embed">…</div>` between them with your Mailer
 embedded form code (MailerLite → Forms → Embedded form → Copy code). Nothing else
 on any page needs editing.
 
+## Star ratings in Google
+
+Google shows stars for a product only when the page carries real customer
+reviews. Add them to `reviews` in `config.js`:
+
+```js
+reviews: [
+  { author: "Marc T.", rating: 5, date: "2027-01-12",
+    title: "Survived a Kingston winter",
+    body: "Waxed my work boots in December and the salt wiped straight off." }
+],
+```
+
+The page then renders a review section and emits `AggregateRating` and `Review`
+markup automatically. An empty list renders nothing and emits no rating markup.
+
+Never put entries in this list that are not from real customers. Fabricated
+review markup is a Google spam policy violation that can strip rich results from
+the whole domain, and under Canada's Competition Act false testimonials carry
+penalties.
+
+Do not copy Amazon reviews here either. They belong to Amazon and to the people
+who wrote them, and republishing them breaches Amazon's terms.
+
+The legitimate route: email the MailerLite list and early buyers after purchase
+and ask for a review, then paste the genuine ones into `reviews`.
+
+## Merchant data
+
+`config.js` holds `returnDays`, `returnFeeFree`, `shippingCost`, `handlingDays`
+and `transitDays`. The committed values match Amazon.ca's standard terms, which
+is where the product sells. Confirm them against your Seller Central settings.
+If they differ, update both `config.js` and the matching values in the
+`hasMerchantReturnPolicy` and `shippingDetails` blocks in `index.html`.
+
 ## Images
 
 Swap any file in `/images/` keeping the same filename. Current files:

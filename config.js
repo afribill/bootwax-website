@@ -40,6 +40,31 @@ window.SITE_CONFIG = {
     kitLive: "Buy the kit on Amazon.ca"
   },
 
+  /* ---- MERCHANT DETAILS (Google Search structured data) -----
+     Google flags a product listing as incomplete without these.
+     Defaults below match Amazon.ca's standard terms, which is
+     where the product is sold. Confirm both against your own
+     Seller Central settings and adjust if they differ.
+     ----------------------------------------------------------- */
+  returnDays: 30,                    // Amazon.ca standard return window
+  returnFeeFree: true,               // true = buyer pays nothing to return
+  shippingCost: "0.00",              // delivery charge to the buyer
+  handlingDays: [1, 2],              // business days to dispatch
+  transitDays: [2, 5],               // business days in transit
+
+  /* ---- CUSTOMER REVIEWS -------------------------------------
+     Star ratings appear in Google only once this list holds real
+     reviews from real customers. Add each as:
+
+       { author: "First L.", rating: 5, date: "2027-01-15",
+         title: "Short headline", body: "What they wrote." }
+
+     Leave the list empty until you have genuine reviews. An empty
+     list renders no review section and emits no rating markup,
+     which is the correct and safe state before launch.
+     ----------------------------------------------------------- */
+  reviews: [],
+
   /* ---- LINKS ------------------------------------------------ */
   shopUrl:      "https://oakmerewoodcare.com",
   pinterestUrl: "https://pin.it/2ZcLnbKUu",
